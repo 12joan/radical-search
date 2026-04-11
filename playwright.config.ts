@@ -25,9 +25,12 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
   ],
-  webServer: {
-    command: 'yarn dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer:
+    !process.env.CI || process.env.USE_DEV_SERVER
+      ? {
+          command: 'yarn dev',
+          url: 'http://localhost:3000',
+          reuseExistingServer: !process.env.CI,
+        }
+      : undefined,
 })

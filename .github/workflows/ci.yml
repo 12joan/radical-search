@@ -1,0 +1,62 @@
+name: CI checks
+
+on: push
+
+jobs:
+  test:
+    name: 'Test'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable && yarn install
+      - run: yarn test
+
+  lint:
+    name: 'Lint'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable && yarn install
+      - run: yarn lint
+
+  typecheck:
+    name: 'Typecheck'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable && yarn install
+      - run: yarn typecheck
+
+  playwright_development:
+    name: 'Playwright (dev server)'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable && yarn install
+      - run: yarn playwright install --with-deps
+      - run: USE_DEV_SERVER=true yarn e2e
+
+  playwright_production:
+    name: 'Playwright (production build)'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+      - run: corepack enable && yarn install
+      - run: yarn playwright install --with-deps
+      - run: docker compose up -d --build --wait
+      - run: yarn e2e
