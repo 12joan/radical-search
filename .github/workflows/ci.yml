@@ -9,6 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
       - run: corepack enable && yarn install
       - run: yarn test
 
@@ -18,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
       - run: corepack enable && yarn install
       - run: yarn lint
 
@@ -27,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
       - run: corepack enable && yarn install
       - run: yarn typecheck
 
@@ -36,6 +42,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
       - run: corepack enable && yarn install
       - run: yarn playwright install --with-deps
       - run: USE_DEV_SERVER=true yarn e2e
@@ -46,6 +54,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
       - run: corepack enable && yarn install
       - run: yarn playwright install --with-deps
       - run: docker compose up -d --build --wait
