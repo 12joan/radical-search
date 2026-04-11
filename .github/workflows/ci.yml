@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: yarn install
+      - run: corepack enable && yarn install
       - run: yarn test
 
   lint:
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: yarn install
+      - run: corepack enable && yarn install
       - run: yarn lint
 
   typecheck:
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: yarn install
+      - run: corepack enable && yarn install
       - run: yarn typecheck
 
   playwright_development:
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: yarn install
+      - run: corepack enable && yarn install
       - run: yarn playwright install --with-deps
       - run: USE_DEV_SERVER=true yarn e2e
 
@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
-      - run: yarn install
+      - run: corepack enable && yarn install
       - run: yarn playwright install --with-deps
       - run: docker compose up -d --build --wait
       - run: yarn e2e
