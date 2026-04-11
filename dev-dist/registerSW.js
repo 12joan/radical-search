@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/radical-search/dev-sw.js?dev-sw', { scope: '/radical-search/', type: 'classic' })

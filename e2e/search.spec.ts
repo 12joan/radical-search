@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('search for kanji', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/radical-search/')
   await page.getByRole('searchbox').fill('lack heart')
   const firstResult = page.getByRole('article').first()
   await expect(firstResult).toContainText('恣')
@@ -10,7 +10,7 @@ test('search for kanji', async ({ page }) => {
 })
 
 test('keyboard navigation', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/radical-search/')
 
   const input = page.getByRole('searchbox')
   await input.fill('warrio')

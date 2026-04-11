@@ -1,0 +1,22 @@
+{
+  "name": "WaniKani Radical Search",
+  "short_name": "WKRS",
+  "start_url": "/radical-search/",
+  "icons": [
+    {
+      "src": "/radical-search/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/radical-search/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "theme_color": "#F5F5F4",
+  "background_color": "#F5F5F4",
+  "display": "standalone"
+}
