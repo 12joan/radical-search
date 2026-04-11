@@ -1,0 +1,188 @@
+/**
+ * Grey is Tailwind stone.
+ * @see https://tailwindcss.com/docs/colors
+ */
+
+:root {
+  --grey-50: oklch(98.5% 0.001 106.423);
+  --grey-100: oklch(97% 0.001 106.424);
+  --grey-200: oklch(92.3% 0.003 48.717);
+  --grey-300: oklch(86.9% 0.005 56.366);
+  --grey-400: oklch(70.9% 0.01 56.259);
+  --grey-500: oklch(55.3% 0.013 58.071);
+  --grey-600: oklch(44.4% 0.011 73.639);
+  --grey-700: oklch(37.4% 0.01 67.558);
+  --grey-800: oklch(26.8% 0.007 34.298);
+  --grey-900: oklch(21.6% 0.006 56.043);
+  --grey-950: oklch(14.7% 0.004 49.25);
+
+  --background: var(--grey-100);
+  --foreground: white;
+  --foreground-hover: var(--grey-50);
+  --foreground-pressed: var(--grey-100);
+  --text: black;
+  --text-muted: var(--grey-700);
+  --input-border: var(--grey-300);
+  --result-border: var(--grey-200);
+  --element: var(--grey-100);
+  --element-border: var(--grey-200);
+  --focus-ring: oklch(54.6% 0.245 262.881);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--grey-900);
+    --foreground: var(--grey-800);
+    --foreground-hover: color-mix(in oklch, var(--grey-700), var(--grey-800));
+    --foreground-pressed: var(--grey-700);
+    --text: white;
+    --text-muted: var(--grey-300);
+    --input-border: var(--grey-700);
+    --result-border: color-mix(in oklch, var(--grey-600), var(--grey-700));
+    --element: var(--grey-800);
+    --element-border: var(--grey-700);
+    --focus-ring: oklch(70.7% 0.165 254.624);
+  }
+}
+
+body {
+  display: flex;
+  margin: 0;
+  padding: 2rem;
+  background: var(--background);
+  color: var(--text);
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+* {
+  transition: ease 200ms;
+  transition-property: background, border;
+}
+
+#root {
+  margin: 0 auto;
+  max-width: 80ch;
+  width: 100%;
+}
+
+input[type='text'] {
+  font-size: 1.25em;
+  padding: 0.25lh;
+  background: var(--foreground);
+  color: var(--text);
+  border: 2px inset var(--input-border);
+}
+
+input[type='text']:focus {
+  outline: none;
+  border: 2px solid var(--focus-ring);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+section {
+  margin-top: 2rem;
+  background: var(--foreground);
+  text-align: center;
+  padding: 1rem 1rem 2.75rem 1rem;
+  color: var(--text-muted);
+}
+
+section .emoji {
+  font-size: 4rem;
+  margin-bottom: -0.75rem;
+}
+
+section h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: normal;
+}
+
+section p {
+  margin: 0.5rem 0 0 0;
+}
+
+#results {
+  margin-top: 1rem;
+  padding: 0;
+}
+
+#results>li {
+  list-style-type: none;
+}
+
+article {
+  margin-top: 1rem;
+  position: relative;
+  background: var(--foreground);
+  border-radius: 0.25rem;
+  border: 1px solid var(--result-border);
+  box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: min-content auto;
+  grid-template-rows: auto auto;
+}
+
+article .kanji {
+  grid-row: span 2;
+  font-size: 2.75rem;
+  margin-right: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+article .english-name {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+article .elements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: start;
+}
+
+article .element {
+  padding: 2px 0.5ch;
+  background: var(--element);
+  border: 1px solid var(--element-border);
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+article:has(a:hover) {
+  background: var(--foreground-hover);
+}
+
+article:has(a:active) {
+  background: var(--foreground-pressed);
+}
+
+article a {
+  color: inherit;
+  text-decoration: none;
+}
+
+article a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 2rem;
+}
+
+footer a {
+  color: inherit;
+}
