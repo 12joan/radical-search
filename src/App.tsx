@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Kanji } from './Kanji'
 import { capitalise, cleanString, expandCounts } from './utils'
+
+const MAX_RESULTS = 100
 
 function App() {
   const [rawQuery, setRawQuery] = useState('')
@@ -30,7 +32,7 @@ function App() {
 
   const processedResults = results
     .toSorted((a, b) => b.score - a.score)
-    .slice(0, 100)
+    .slice(0, MAX_RESULTS)
     .map(result => result.kanji)
 
   return (
@@ -39,30 +41,43 @@ function App() {
         <label>
           Search for WaniKani radicals:
           <input
-            type="text"
+            type="search"
             value={rawQuery}
             onChange={event => setRawQuery(event.target.value)}
+            autoFocus
           />
         </label>
+
+        {hasQuery && (
+          <p aria-live="polite" aria-atomic className="sr-only">
+            Found {results.length} matching kanji.{' '}
+            {results.length > MAX_RESULTS &&
+              `Showing top ${MAX_RESULTS} results.`}
+          </p>
+        )}
 
         {hasResults && (
           <ol id="results">
             {processedResults.map(result => (
               <li key={result.char}>
-                <article>
+                <article aria-label={`${result.char} ${result.englishName}`}>
                   <div className="kanji">{result.char}</div>
 
-                  <a className="english-name" href={result.href}>
+                  <a
+                    className="english-name"
+                    href={result.href}
+                    aria-description="View on Jisho"
+                  >
                     {capitalise(result.englishName)}
                   </a>
 
-                  <div className="elements">
-                    {result.displayElements.map(element => (
-                      <Fragment key={element}>
-                        <span className="element">{element}</span>{' '}
-                      </Fragment>
+                  <ul className="elements" aria-description="Elements">
+                    {result.displayElements.map((element, index) => (
+                      <li key={index} className="element">
+                        {element}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </article>
               </li>
             ))}
