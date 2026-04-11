@@ -59,7 +59,7 @@ function App() {
 
       const isInputFocused = document.activeElement === inputRef.current
 
-      if (isUp || isDown) {
+      if (!hasModifier && (isUp || isDown)) {
         event.preventDefault()
 
         if (isInputFocused) {
@@ -89,8 +89,15 @@ function App() {
         return
       }
 
-      if (isEnter && isInputFocused) {
-        activateResult(document.querySelector('[data-result]'))
+      if (isEnter && isInputFocused && !hasOtherModifier) {
+        const anchor = document.querySelector('[data-result] a')
+        if (anchor instanceof HTMLAnchorElement) {
+          if (hasMetaOrControl) {
+            window.open(anchor.href, '_blank')
+          } else {
+            anchor.click()
+          }
+        }
         return
       }
     }
@@ -212,8 +219,4 @@ export default App
 
 function focusResult(container: Element | null | undefined) {
   container?.querySelector('a')?.focus()
-}
-
-function activateResult(container: Element | null | undefined) {
-  container?.querySelector('a')?.click()
 }
