@@ -19,6 +19,10 @@ export class Kanji {
     return this.elements.displayElements
   }
 
+  get deepElementCount() {
+    return this.elements.deepElementCount
+  }
+
   get href() {
     const encodedChar = encodeURIComponent(this.char)
     return `https://jisho.org/search/${encodedChar}`
