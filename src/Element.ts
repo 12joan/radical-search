@@ -37,6 +37,7 @@ export class Element {
   synonyms: string[]
   wkNames: string[]
   subElements: Element[]
+  deepElementCount: number
 
   protected matchableStrings: MatchableString[]
 
@@ -52,6 +53,7 @@ export class Element {
     this.synonyms = options.synonyms ?? []
     this.wkNames = options.wkNames ?? []
     this.subElements = options.subElements ?? []
+    this.deepElementCount = this.getDeepElementCount()
     this.matchableStrings = this.getMatchableStrings()
   }
 
@@ -123,6 +125,10 @@ export class Element {
         }))
       ),
     ]
+  }
+
+  private getDeepElementCount() {
+    return this.subElements.reduce((sum, e) => sum + e.deepElementCount, 1)
   }
 
   private getMatchableStringsForName(

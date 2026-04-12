@@ -32,7 +32,13 @@ function App() {
   const hasResults = results.length > 0
 
   const processedResults = results
-    .toSorted((a, b) => b.score - a.score)
+    .toSorted((a, b) => {
+      // If the scores are tied, prefer simple kanji
+      if (a.score === b.score)
+        return a.kanji.deepElementCount - b.kanji.deepElementCount
+
+      return b.score - a.score
+    })
     .slice(0, MAX_RESULTS)
     .map(result => result.kanji)
 

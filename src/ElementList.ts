@@ -20,6 +20,10 @@ export class ElementList {
     return this.elements.map(e => e.toString())
   }
 
+  get deepElementCount() {
+    return this.elements.reduce((sum, e) => sum + e.deepElementCount, 0)
+  }
+
   toArray() {
     return this.elements
   }
